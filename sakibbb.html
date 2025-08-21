@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>East West University</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--secondary);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--secondary);
+            bottom: -10px;
+            left: 25%;
+        }
+
+        /* Card Styles */
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 300px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .card-content p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        /* Features */
+        .features {
+            background-color: white;
+        }
+
+        .feature-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-content {
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            height: 2px;
+            width: 50px;
+            background: var(--secondary);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .flex { display: flex; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+
+        /* Page Specific Styles */
+        #home, #courses, #about, #contact, #resources, #faculty, #programming, #research, #events, #alumni {
+            padding: 2rem 0;
+        }
+
+        /* Courses Page */
+        .course-filter {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--light);
+            color: var(--dark);
+            border: none;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* About Page */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--secondary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+        .left::after { right: -10px; }
+        .right::after { left: -10px; }
+
+        .timeline-content {
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Page */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-info, .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea { min-height: 150px; }
+
+        /* Faculty Page */
+        .faculty-member {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .faculty-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--light);
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Research Page */
+        .research-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .research-card h3 { color: var(--primary); margin-bottom: 1rem; }
+
+        .research-card .meta {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .research-card .meta span { margin-right: 15px; }
+
+        /* Events Page */
+        .event {
+            display: flex;
+            margin-bottom: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .event-date {
+            min-width: 100px;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .event-date .day {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .event-details { padding: 1.5rem; flex-grow: 1; }
+        .event-details h3 { margin-bottom: 0.5rem; color: var(--primary); }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; }
+
+            .mobile-menu-btn { display: block; }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                background: var(--primary);
+                padding: 1rem;
+                border-radius: 8px;
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+            /* show class for mobile toggle */
+            nav ul.show { display: flex; }
+
+            nav ul li { margin: 0.5rem 0; }
+
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 21px; }
+            .left::after, .right::after { left: 21px; }
+            .right { left: 0; }
+
+            .event { flex-direction: column; }
+            .event-date {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            .event-date .day { margin-right: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://admission.ewubd.edu/images/EWULogo.png" alt="East West University logo - abstract circuit board design in blue and white">
+                <h1>East West University</h1>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('home', this)" class="active">Home</a></li>
+                    <li><a href="#" onclick="showPage('courses', this)">Courses</a></li>
+                    <li><a href="#" onclick="showPage('about', this)">About</a></li>
+                    <li><a href="#" onclick="showPage('contact', this)">Contact</a></li>
+                    <li><a href="#" onclick="showPage('resources', this)">Resources</a></li>
+                    <li><a href="#" onclick="showPage('faculty', this)">Faculty</a></li>
+                    <li><a href="#" onclick="showPage('programming', this)">Programming</a></li>
+                    <li><a href="#" onclick="showPage('research', this)">Research</a></li>
+                    <li><a href="#" onclick="showPage('events', this)">Events</a></li>
+                    <li><a href="#" onclick="showPage('alumni', this)">Alumni</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home">
+            <div class="hero">
+                <h2>Welcome to East West University</h2>
+                <p>Empowering the next generation of innovators through cutting-edge East West University and research.</p>
+                <div>
+                    <a href="#" class="btn" onclick="showPage('courses', this)">Explore Courses</a>
+                    <a href="#" class="btn btn-outline" onclick="showPage('about', this)">Learn More</a>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>Why Choose Us?</h2>
+                <p>We offer comprehensive computer science programs designed for the digital age</p>
+            </div>
+
+            <div class="card-container">
+                <div class="card">
+                    <img src="https://flass.ewubd.edu/storage/app/uploads/public/666/194/fc5/666194fc5baac649884651.jpg" alt="Students collaborating on code in a modern computer lab setting" class="card-img">
+                    <div class="card-content">
+                        <h3>Hands-on Learning</h3>
+                        <p>Our curriculum emphasizes practical skills through project-based learning and real-world applications.</p>
+                        <a href="#" class="btn" onclick="showPage('courses', this)">Learn More</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://www.ewubd.edu/storage/app/uploads/public/671/f61/960/671f6196058dd481097667.jpg" alt="Professor explaining algorithm concepts to engaged students" class="card-img">
+                    <div class="card-content">
+                        <h3>Expert Faculty</h3>
+                        <p>Learn from industry veterans and academic leaders who bring years of experience to the classroom.</p>
+                        <a href="#" class="btn" onclick="showPage('faculty', this)">Meet Faculty</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://www.ewubd.edu/storage/app/media/crt/seminar-2.jpg" alt="Modern campus building with technology students walking outside" class="card-img">
+                    <div class="card-content">
+                        <h3>Cutting-edge Facilities</h3>
+                        <p>Access state-of-the-art labs and research centers with the latest hardware and software.</p>
+                        <a href="#" class="btn" onclick="showPage('about', this)">Tour Facilities</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features mt-2">
+                <div class="section-title">
+                    <h2>Our Programs</h2>
+                    <p>Designed to prepare you for success in the tech industry</p>
+                </div>
+
+                <div class="card-container">
+                    <div class="feature-box">
+                        <div class="feature-icon">📈</div>
+                        <h3>Bachelor of Business Administration (BBA)</h3>
+                        <p>Develop leadership, management, and entrepreneurial skills for success in the business world.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">📚</div>
+                        <h3>Information Studies</h3>
+                        <p>Master information management and digital literacy for the knowledge-driven economy.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">⚡</div>
+                        <h3>EEE</h3>
+                        <p>Gain expertise in electrical systems, power, and electronics to drive innovation.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">💻 </div>
+                        <h3>CSE</h3>
+                        <p>Build modern, responsive web applications using the latest technologies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title mt-2">
+                <h2>Student Testimonials</h2>
+                <p>Hear what our students say about our programs</p>
+            </div>
+
+            <div class="card-container">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        " received a job offer from Google.  "
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://scontent.fdac189-1.fna.fbcdn.net/v/t39.30808-6/467414942_1011041170829695_7448188431870657090_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGyulDQmySShUtqlvLHLk5MA7rOgXAH6JMDus6BcAfok9TsKrmOw16m6myP7VtodJGJwTJUX-PFVMPcXOElxZdf&_nc_ohc=fHdZBfhkmMMQ7kNvwG-MGe6&_nc_oc=AdnQ6lu32uS6INVS9qShW9-Gx0fT6ec4AboLGH0ZpY4Pu_PXLJHB_wVVfznAr6_cRek&_nc_zt=23&_nc_ht=scontent.fdac189-1.fna&_nc_gid=qHRaIqqZB6l94qLwM_2k-A&oh=00_AfXQ4J63Kw6z6K9vSo3YHdE14r02s7-0y6TOsRJKgAOb4w&oe=68AC14CE" alt="Portrait of Sarah Johnson, Computer Science graduate">
+                        <div class="author-info">
+                            <h4>Fatima Tasnim,</h4>
+                            <p>from the Computer Science and Engineering department</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        "won the "Best Campus Ambassador Award" at DUNMUN 2024."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/21c9aaaf-d6d8-415a-9740-bf1c4703d0aa.png" alt="Portrait of Michael Chen, AI entrepreneur">
+                        <div class="author-info">
+                            <h4>Md. Nazmul Khan,</h4>
+                            <p>Economics department</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Page -->
+        <section id="courses" class="hidden">
+            <div class="section-title">
+                <h2>Our Courses</h2>
+                <p>Explore our comprehensive computer science curriculum</p>
+            </div>
+
+            <div class="course-filter">
+                <button class="filter-btn active" onclick="filterCourses('all', this)">All Courses</button>
+                <button class="filter-btn" onclick="filterCourses('undergrad', this)">Undergraduate</button>
+                <button class="filter-btn" onclick="filterCourses('grad', this)">Graduate</button>
+                <button class="filter-btn" onclick="filterCourses('certificate', this)">Certificates</button>
+            </div>
+
+            <div class="card-container" id="courses-container">
+                <!-- Courses will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="hidden">
+            <div class="section-title">
+                <h2>About Our University</h2>
+                <p> East West University since 1996</p>
+            </div>
+
+            <div class="card">
+                <img src="https://www.ewubd.edu/storage/app/uploads/public/66d/981/d22/66d981d224f84296026447.jpg" alt="Panoramic view of the Computer Science department building with modern architecture and students entering" class="card-img">
+                <div class="card-content">
+                    <h3>Our History</h3>
+                    <p>East West University (EWU), Dhaka is a leading private university in Bangladesh, established in 1996. It has three faculties—Sciences & Engineering, Business & Economics, and Liberal Arts & Social Sciences—offering undergraduate to postgraduate programs. EWU is known for research (EWUCRT), modern Aftabnagar campus, and scholarships. Ranked in the QS World University Rankings (1201–1400 band, 2024), it is among the top private universities in Bangladesh.</p>
+                    <p>We pride ourselves on our innovative approach to East West University, blending theoretical foundations with practical applications to prepare students for the challenges of the digital age.</p>
+                </div>
+            </div>
+
+            <div class="section-title mt-2">
+                <h2>Milestones</h2>
+                <p>Key moments in our department's history</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>1996</h3>
+                        <p>EWU founded, classes begin at Mohakhali.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>2000s</h3>
+                        <p>EEE Department at EWU</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>2016</h3>
+                        <p>EWU Department of Information Studies</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>Founded in 1996</h3>
+                        <p>Department of Computer Science & Engineering (CSE)</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>May 2012.</h3>
+                        <p>East West University (EWU) shifted to its permanent main campus at Aftabnagar, Dhaka .</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>2007</h3>
+                        <p>ICPC Programming Contest Host</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="hidden">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our department</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Department of Computer Science & Engineering (CSE)</h3>
+                    <p>East West University</p>
+                    <p><strong>Address:</strong>A/2, Jahurul Islam Avenue, Jahurul Islam City, Aftabnagar, Dhaka‑1212, Bangladesh</p>
+                    <p><strong>General Email:</strong>cse@ewubd.edu</p>
+                    <p><strong>Department Chairperson </strong> Dr. Maheen Islam</p>
+                    <div class="mt-2">
+                        <p><strong>Email:</strong>maheen@ewubd.edu</p>
+                        <h4>Phone/Extension:</h4>
+                        <p>09666775577, Ext. – 221</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form id="messageForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-2">
+                <iframe src="https://www.google.com/maps/place/East+West+University/@23.7685404,90.4229297,17z/data=!3m1!4b1!4m6!3m5!1s0x3755c7892dcf0001:0x853ad729be4edc71!8m2!3d23.7685404!4d90.4255046!16zL20vMDkzMWRr?entry=ttu&g_ep=EgoyMDI1MDgxOC4wIKXMDSoASAFQAw%3D%3D" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+
+        <!-- Resources Page -->
+        <section id="resources" class="hidden">
+            <div class="section-title">
+                <h2>Student Resources</h2>
+                <p>Tools and resources to support your learning</p>
+            </div>
+
+            <div class="card-container">
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2146b0dd-63fd-484d-8511-f66f89f8660b.png" alt="Students using laptops and books in the library study area" class="card-img">
+                    <div class="card-content">
+                        <h3>Learning Center</h3>
+                        <p>Access to tutoring, workshops, and study spaces specifically for computer science students.</p>
+                        <ul>
+                            <li>Tutoring Schedule</li>
+                            <li>Writing Center Appointments</li>
+                            <li>Study Group Coordination</li>
+                        </ul>
+                        <a href="#" class="btn">View Resources</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/232d53ea-db54-4afd-8711-85a097e460e3.png" alt="Modern computer lab with students working on programming projects" class="card-img">
+                    <div class="card-content">
+                        <h3>Computer Labs</h3>
+                        <p>Access to specialized computer labs with industry-standard software and hardware.</p>
+                        <ul>
+                            <li>Lab Hours & Locations</li>
+                            <li>Software Documentation</li>
+                            <li>Reservation System</li>
+                        </ul>
+                        <a href="#" class="btn">Lab Information</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3964a957-8c78-4e5d-805a-0ac1b4db4d9f.png" alt="Digital library interface showing computer science textbooks and journals" class="card-img">
+                    <div class="card-content">
+                        <h3>Digital Library</h3>
+                        <p>Online access to textbooks, research papers, and coding references.</p>
+                        <ul>
+                            <li>E-Book Collection</li>
+                            <li>Research Databases</li>
+                            <li>Tutorial Videos</li>
+                        </ul>
+                        <a href="#" class="btn">Access Library</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c6607f8a-01ac-4846-b345-cd0041587bdb.png" alt="Professional career advisor meeting with students in office" class="card-img">
+                    <div class="card-content">
+                        <h3>Career Services</h3>
+                        <p>Resources to help you launch your career in technology.</p>
+                        <ul>
+                            <li>Resume & Interview Prep</li>
+                            <li>Internship Opportunities</li>
+                            <li>Job Postings</li>
+                        </ul>
+                        <a href="#" class="btn">Career Resources</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3756f104-50d5-4e17-98c8-1d27271006d7.png" alt="Student organization fair with computer science clubs displaying their projects" class="card-img">
+                    <div class="card-content">
+                        <h3>Student Organizations</h3>
+                        <p>Get involved with student-led tech organizations and clubs.</p>
+                        <ul>
+                            <li>ACM Student Chapter</li>
+                            <li>Women in Tech</li>
+                            <li>Hackathon Club</li>
+                            <li>Game Development Group</li>
+                        </ul>
+                        <a href="#" class="btn">View Clubs</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5deaa288-b34c-44d3-bb61-cfcbf428471c.png" alt="Scholarship award ceremony with students receiving recognition" class="card-img">
+                    <div class="card-content">
+                        <h3>Scholarships & Funding</h3>
+                        <p>Financial support opportunities for computer science students.</p>
+                        <ul>
+                            <li>Department Scholarships</li>
+                            <li>Research Grants</li>
+                            <li>Conference Travel Funds</li>
+                        </ul>
+                        <a href="#" class="btn">Funding Options</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Faculty Page -->
+        <section id="faculty" class="hidden">
+            <div class="section-title">
+                <h2>Our Faculty</h2>
+                <p>Meet our distinguished faculty members</p>
+            </div>
+
+            <div class="card-container">
+                <div class="faculty-member">
+                    <img src="https://flass.ewubd.edu/storage/app/uploads/public/5e6/f98/107/5e6f98107bb32892580760.jpg" alt="Portrait of Dr. Dilara Begum, Chairperson ,  Professor
+                     Department of Information Studies" class="faculty-img">
+                    <h3>Dr. Dilara Begum</h3>
+                    <p>Chairperson ,  Professor</p>
+                      <p>  Department of Information Studies</p>
+                     <p>East West University</p>
+                    <a href="#" class="btn mt-1">View Profile</a>
+                </div>
+                <div class="faculty-member">
+                    <img src="https://flass.ewubd.edu/storage/app/uploads/public/646/1a8/fb2/6461a8fb22afe535782805.jpg" alt="Portrait of Dr. Raj Patel, Associate Professor of Cybersecurity" class="faculty-img">
+                    <h3>Dr. Md. Saiful Alam</h3>
+                    <p>Professor</p>
+Department of Information Studies</p>
+                    <p>East West University</p>
+                    <a href="#" class="btn mt-1">View Profile</a>
+                </div>
+                <div class="faculty-member">
+                    <img src="https://fse.ewubd.edu/storage/app/uploads/public/685/790/d40/685790d40e46f509772785.jpg" alt="Portrait of Dr. Maria González, Professor of Data Science" class="faculty-img">
+                    <h3>K. M. Safin Kamal</h3>
+                    <p>Lecturer</p>
+                    <p>Department of Computer Science & Engineering</p>
+                    <p>East West University</p>
+                    <a href="#" class="btn mt-1">View Profile</a>
+                </div>
+                <div class="faculty-member">
+                    <img src="https://flass.ewubd.edu/storage/app/uploads/public/679/36d/5d7/67936d5d7f555754711194.jpg" alt="Portrait of Dr. James Wilson, Professor of Software Engineering" class="faculty-img">
+                    <h3>Md. Hasinul Elahi</h3>
+                    <p>Senior Lecturer</p>
+                    <p>Department of Information Studies</p>
+                    <p>East West University</p>
+                    <a href="#" class="btn mt-1">View Profile</a>
+                </div>
+                <div class="faculty-member">
+                    <img src="https://flass.ewubd.edu/storage/app/uploads/public/682/2b9/77a/6822b977afd83534208376.jpg" alt="Portrait of Dr. Lisa Chen, Assistant Professor of Human-Computer Interaction" class="faculty-img">
+                    <h3>Abdur Rahaman Sumon</h3>
+                    <p>Senior Lecturer</p>
+                    <p>Department of Information Studies</p>
+                    <p>East West University</p>
+                    <a href="#" class="btn mt-1">View Profile</a>
+                </div>
+                <div class="faculty-member">
+                    <img src="https://flass.ewubd.edu/storage/app/uploads/public/67b/ff3/4c2/67bff34c2878e472297367.jpg" alt="Portrait of Dr. David Kim, Professor of Computer Systems" class="faculty-img">
+                    <h3>Rezwana Nahar Raisa</h3>
+                    <p>Lecturer</p>
+                    <p>Department of Information Studies</p>
+                    <p>East West University</p>
+                    <a href="#" class="btn mt-1">View Profile</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programming Page -->
+        <section id="programming" class="hidden">
+            <div class="section-title">
+                <h2>Programming Resources</h2>
+                <p>Tools and tutorials to enhance your coding skills</p>
+            </div>
+
+            <div class="card-container">
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5524c9df-0459-400f-bda6-35d9d291fd9c.png" alt="Code editor showing Python programming language with syntax highlighting" class="card-img">
+                    <div class="card-content">
+                        <h3>Python Tutorials</h3>
+                        <p>From beginner to advanced Python programming concepts with practical examples.</p>
+                        <div class="mt-1">
+                            <a href="#" class="btn">Beginner Guides</a>
+                            <a href="#" class="btn">Advanced Topics</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2430f180-ca24-4dd0-ab1a-5eddb22433be.png" alt="JavaScript code sample showing modern ES6+ features" class="card-img">
+                    <div class="card-content">
+                        <h3>JavaScript & Web Development</h3>
+                        <p>Learn full-stack JavaScript development including Node.js, React, and modern frameworks.</p>
+                        <div class="mt-1">
+                            <a href="#" class="btn">Front-end</a>
+                            <a href="#" class="btn">Back-end</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8e1ac807-9eb5-4b8a-a7e7-e5cff23f76c4.png" alt="Database schema diagram showing relational database structure" class="card-img">
+                    <div class="card-content">
+                        <h3>Database Programming</h3>
+                        <p>SQL, NoSQL, and data modeling techniques for application development.</p>
+                        <div class="mt-1">
+                            <a href="#" class="btn">SQL Tutorials</a>
+                            <a href="#" class="btn">MongoDB</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bbd1d403-45ea-439c-a947-cea68ea78d46.png" alt="Algorithm pseudocode with mathematical notation on whiteboard" class="card-img">
+                    <div class="card-content">
+                        <h3>Algorithms & Data Structures</h3>
+                        <p>Master fundamental algorithms and data structures with interactive visualizations.</p>
+                        <div>
+                            <a href="#" class="btn">Sorting</a>
+                            <a href="#" class="btn">Graph Theory</a>
+                            <a href="#" class="btn">Dynamic Programming</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title mt-2">
+                <h2>Code Playground</h2>
+                <p>Try out code directly in your browser</p>
+            </div>
+
+            <div class="card">
+                <div class="card-content">
+                    <div class="form-group">
+                        <label for="language-select">Select Language:</label>
+                        <select id="language-select" class="form-group">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                            <option value="c">C</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="code-editor">Enter Your Code:</label>
+                        <textarea id="code-editor" class="form-group" style="height: 300px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="code-output">Output:</label>
+                        <pre id="code-output" style="background: #f5f5f5; padding: 10px; border-radius: 4px; min-height: 100px;"></pre>
+                    </div>
+                    <button class="btn">Run Code</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Page -->
+        <section id="research" class="hidden">
+            <div class="section-title">
+                <h2>🔬 Research Areas</h2>
+                <p>Explore EWU’s cutting-edge research initiatives</p>
+            </div>
+
+            <div>
+                <div class="research-card">
+                    <h3>🤖 Artificial Intelligence & Machine Learning</h3>
+                    <div class="meta">
+                        <span>Lead: Dr. Dilara Begum</span>
+                        <span>Funded by: National Science Foundation</span>
+                    </div>
+                    <p>Our research focuses on developing novel machine learning algorithms for natural language processing and computer vision applications. Current projects include explainable AI systems and few-shot learning techniques.</p>
+                    <a href="#" class="btn mt-1">View Publications</a>
+                </div>
+                <div class="research-card">
+                    <h3>🔐 Cybersecurity & Privacy</h3>
+                    <div class="meta">
+                        <span>Focus: Network security, IoT security, intrusion detection, and data privacy.</span>
+                        <span>Funded by: DARPA</span>
+                    </div>
+                    <p>Investigating next-generation cybersecurity threats and defenses, including quantum-resistant cryptography, intrusion detection systems, and privacy-preserving computation techniques.</p>
+                    <a href="#" class="btn mt-1">View Projects</a>
+                </div>
+                <div class="research-card">
+                    <h3>⚡ High Performance & Cloud Computing</h3>
+                    <div class="meta">
+                        <span>Lead Faculty: CSE Department</span>
+                        <span>Focus: AR/VR interfaces, accessible computing, digital literacy, and UX design.</span>
+                    </div>
+                    <p>Developing parallel computing architectures and algorithms for scientific computing, including GPU acceleration, distributed systems, and edge computing applications.</p>
+                    <a href="#" class="btn mt-1">Learn More</a>
+                </div>
+                <div class="research-card">
+                    <h3>📊 Data Science & Visualization</h3>
+                    <div class="meta">
+                        <span>Lead Faculty: Economics, CSE, and DIS Departments</span>
+                    </div>
+                    <p>Developing scalable techniques for data analysis, knowledge discovery, and interactive visualization with applications in healthcare, finance, and social sciences.</p>
+                    <a href="#" class="btn mt-1">Explore Research</a>
+                </div>
+            </div>
+
+            <div class="section-title mt-2">
+                <h2>🎓 Research Opportunities at EWU</h2>
+                <p>Get involved with cutting-edge research projects</p>
+            </div>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Undergraduate Research Assistant Program</h3>
+                        <p>Work with faculty mentors on funded projects.</p>
+                        <ul>
+                            <li>Opportunities for publications, conferences, and co-authorship.</li>
+                            <li>Commitment: 10–15 hours per week.</li>
+                            <li>Support: Stipend available for selected roles + course credit option.</li>
+                        </ul>
+                        <a href="#" class="btn">Apply Now</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Summer Research Fellowship</h3>
+                        <p>Duration: 8–10 weeks, full-time summer research.</p>
+                        <ul>
+                            <li>Mentorship: Guided by EWU faculty members.</li>
+                            <li>Support: Stipend + research facilities.</li>
+                            <li>Outcome: Final presentation symposium to showcase student work.</li>
+                        </ul>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Page -->
+        <section id="events" class="hidden">
+            <div class="section-title">
+                <h2>Upcoming Events</h2>
+                <p>Join us for lectures, workshops, and networking opportunities</p>
+            </div>
+
+            <div>
+                <div class="event">
+                    <div class="event-date">
+                        <div class="day">16</div>
+                        <div class="month">September</div>
+                    </div>
+                    <div class="event-details">
+                        <h3>4th International Conference on Information and Knowledge Management (i‑IKM)</h3>
+                        <p>Scheduled for 16–18 September 2025 — a premier academic conference inviting research paper submissions.</p>
+                        <div class="event-meta">
+                            <span>Time: 10:30 AM - 6:30 PM</span>
+                            <span>Location:Auditorium</span>
+                        </div>
+                        <a href="#" class="btn mt-1">RSVP</a>
+                    </div>
+                </div>
+                <div class="event">
+                    <div class="event-date">
+                        <div class="day">07</div>
+                        <div class="month">Sep</div>
+                    </div>
+                    <div class="event-details">
+                        <h3>IT Panel Discussion by Business Dept.</h3>
+                        <div class="event-meta">
+                            <span>Time: 5:00 PM </span>
+                            <span>Location:EWU CRT</span>
+                        </div>
+                        <a href="#" class="btn mt-1">Register Team</a>
+                    </div>
+                </div>
+                <div class="event">
+                    <div class="event-date">
+                        <div class="day">26</div>
+                        <div class="month">Sep</div>
+                    </div>
+                    <div class="event-details">
+                        <h3>Workshop Language of the Image by Photography Club</h3>
+                        <div class="event-meta">
+                            <span>Time: 9:00 AM - 4:00 PM</span>
+                            <span>Location:Nousher Ali Lecture Gallery (Room no. 126), Ground floor, Block-C of East West University.</span>
+                        </div>
+                        <a href="#" class="btn mt-1">Submit Project</a>
+                    </div>
+                </div>
+                <div class="event">
+                    <div class="event-date">
+                        <div class="day">10</div>
+                        <div class="month">Sep</div>
+                    </div>
+                    <div class="event-details">
+                        <h3>EWUCRT Research Seminar on Water Reuse</h3>
+                        <div class="event-meta">
+                            <span>Time: 10:00 AM - 3:00 PM </span>
+                            <span>Location: Computer Lab 531</span>
+                        </div>
+                        <a href="#" class="btn mt-1">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title mt-2">
+                <h2>Past Events</h2>
+            </div>
+
+            <div class="card-container">
+                <div class="card">
+                    <img src="https://www.ewubd.edu/storage/app/uploads/public/68a/541/743/68a54174351dd233092191.jpg" alt="Group photo from the 2022 hackathon showing winning teams with their projects" class="card-img">
+                    <div class="card-content">
+                        <h3>Football Fiesta 2025</h3>
+                        <p> powered by MOJO hosted by East West University Sports Club</p>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </div>
+                 <div class="card">
+                    <img src="https://www.ewubd.edu/storage/app/uploads/public/687/324/356/687324356daf0328400034.jpg" alt="Guest speaker giving keynote at last year's tech symposium" class="card-img">
+                    <div class="card-content">
+                        <h3>Ponchokobir Gaan-2025</h3>
+                        <p>organized by East West University Club for Performing Arts (ECPA)</p>
+                        <a href="#" class="btn">View Details </a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://www.ewubd.edu/storage/app/uploads/public/686/b75/0f5/686b750f5237b001139978.jpg" alt="Guest speaker giving keynote at last year's tech symposium" class="card-img">
+                    <div class="card-content">
+                        <h3>Apex Astro-Olympiad 2025</h3>
+                        <p>officially launched at East West University</p>
+                        <a href="#" class="btn">View Details </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alumni Page -->
+        <section id="alumni" class="hidden">
+            <div class="section-title">
+                <h2>🎓 EWU Alumni Network</h2>
+                <p>Stay connected with fellow graduates, mentors, and the global EWU community</p>
+            </div>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h3>🌟 Mentorship Program</h3>
+                        <p>The EWU Alumni Association actively engages graduates to give back through mentorship. Alumni guide current students in:</p>
+                        <a href="#" class="btn">Become a Mentor</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3>📖 Alumni Stories</h3>
+                        <p>Our graduates are making their mark in Bangladesh and worldwide—from technology and business to law, public service, and academia. EWU alumni include:</p>
+                        <a href="#" class="btn">Read Stories</a>
+                    </div>
+                </div>
+                <div class="card-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h3>🤝 Why Stay Connected?</h3>
+                        <p>Access to career resources and exclusive alumni events | Opportunities for collaboration in research, entrepreneurship, and innovation.</p>
+                        <a href="#" class="btn">View Details </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <div class="container footer-container">
+                <div class="footer-col">
+                    <h3>About</h3>
+                    <p>Leading East West University and research since 1996.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home', this)">Home</a></li>
+                        <li><a href="#" onclick="showPage('courses', this)">Courses</a></li>
+                        <li><a href="#" onclick="showPage('research', this)">Research</a></li>
+                        <li><a href="#" onclick="showPage('contact', this)">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#">info@ewubd.edu</a></li>
+                        <li><a href="#">+880 2 55046678</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">&copy; <span id="year"></span> EWU Education</div>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // Page switcher
+        function showPage(pageId, el) {
+            if (typeof event !== 'undefined' && event.preventDefault) event.preventDefault();
+
+            // Hide all sections
+            document.querySelectorAll("main section").forEach(sec => sec.classList.add("hidden"));
+            // Show selected section
+            const target = document.getElementById(pageId);
+            if (target) target.classList.remove("hidden");
+
+            // Update active nav link
+            document.querySelectorAll("nav ul li a").forEach(link => link.classList.remove("active"));
+
+            // Prefer the element passed in
+            if (el && el.classList) {
+                el.classList.add("active");
+            } else if (typeof event !== 'undefined' && event.currentTarget) {
+                event.currentTarget.classList.add("active");
+            } else {
+                // Fallback: mark nav link whose onclick contains the pageId
+                const guess = Array.from(document.querySelectorAll("nav a"))
+                    .find(a => (a.getAttribute("onclick") || "").includes("'" + pageId + "'"));
+                if (guess) guess.classList.add("active");
+            }
+
+            // Close mobile menu after navigation
+            const navList = document.querySelector("nav ul");
+            navList.classList.remove("show");
+
+            // Update hash (optional deep-link)
+            if (window.location.hash !== "#" + pageId) {
+                history.replaceState(null, "", "#" + pageId);
+            }
+        }
+
+        // Mobile menu toggle
+        const mobileBtn = document.querySelector(".mobile-menu-btn");
+        const navList = document.querySelector("nav ul");
+        mobileBtn.addEventListener("click", () => {
+            navList.classList.toggle("show");
+        });
+
+        // Courses data & renderer
+        const coursesData = [
+            { title: "Introduction to Computer Science", type: "undergrad", desc: "Foundations of programming and problem solving.", img: "https://picsum.photos/seed/cs101/600/400" },
+            { title: "Data Structures & Algorithms", type: "undergrad", desc: "Core algorithms, complexity, and data structures.", img: "https://picsum.photos/seed/dsa/600/400" },
+            { title: "Operating Systems", type: "undergrad", desc: "Processes, threads, memory, file systems, concurrency.", img: "https://picsum.photos/seed/os/600/400" },
+            { title: "Machine Learning", type: "grad", desc: "Supervised/unsupervised learning, model evaluation.", img: "https://picsum.photos/seed/ml/600/400" },
+            { title: "Advanced Databases", type: "grad", desc: "Query optimization, transactions, distributed DBs.", img: "https://picsum.photos/seed/db/600/400" },
+            { title: "Full-Stack Web Development", type: "certificate", desc: "Build modern sites with HTML, CSS, and JS.", img: "https://picsum.photos/seed/web/600/400" },
+            { title: "Cybersecurity Fundamentals", type: "certificate", desc: "Threats, cryptography basics, and best practices.", img: "https://picsum.photos/seed/sec/600/400" }
+        ];
+
+        function renderCourses() {
+            const container = document.getElementById("courses-container");
+            container.innerHTML = "";
+            coursesData.forEach(course => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.dataset.type = course.type;
+                card.innerHTML = `
+                    ${course.img ? `<img src="${course.img}" alt="${course.title}" class="card-img">` : ""}
+                    <div class="card-content">
+                        <h3>${course.title}</h3>
+                        <p>${course.desc}</p>
+                        <span class="badge" style="display:inline-block;background:#eef3f8;color:#1f3b57;border-radius:999px;padding:.2rem .6rem;font-size:.8rem;">${course.type}</span>
+                    </div>`;
+                container.appendChild(card);
+            });
+        }
+
+        // Course filter
+        function filterCourses(type, btnEl) {
+            if (typeof event !== 'undefined' && event.preventDefault) event.preventDefault();
+
+            document.querySelectorAll("#courses-container .card").forEach(card => {
+                card.style.display = (type === "all" || card.dataset.type === type) ? "block" : "none";
+            });
+
+            document.querySelectorAll(".course-filter .filter-btn").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+        }
+
+        // Contact form (demo only)
+        const form = document.getElementById("messageForm");
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            alert("Thanks! Your message has been received.");
+            form.reset();
+        });
+
+        // Year in footer
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Initial setup on load
+        window.addEventListener("DOMContentLoaded", () => {
+            renderCourses();
+
+            // Deep link support via URL hash, e.g., #courses
+            const initial = (location.hash || "#home").replace("#", "");
+            const validIds = ["home","courses","about","contact","resources","faculty","programming","research","events","alumni"];
+            const pageId = validIds.includes(initial) ? initial : "home";
+            showPage(pageId);
+
+            // If hash navigation occurred, also mark the right nav active
+            const link = Array.from(document.querySelectorAll("nav a"))
+                .find(a => (a.getAttribute("onclick") || "").includes("'" + pageId + "'"));
+            if (link) link.classList.add("active");
+        });
+    </script>
+</body>
+</html>
